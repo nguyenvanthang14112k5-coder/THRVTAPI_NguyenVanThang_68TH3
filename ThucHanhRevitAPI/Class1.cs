@@ -49,7 +49,7 @@ namespace ThucHanhRevitAPI
             }
             else
             {
-                MessageBox.Show("Có lỗi xảy ra hoặc tham số đã tồn tại.");
+                MessageBox.Show("Có lỗi xảy ra hoặc tham số đã tồn tại!");
             }
 
             trans.Commit();
