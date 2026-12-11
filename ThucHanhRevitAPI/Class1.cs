@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
+using TaskDialog = Autodesk.Revit.UI.TaskDialog;
 namespace TestRevit2
 {
     [Autodesk.Revit.Attributes.Transaction(Autodesk.Revit.Attributes.TransactionMode.Manual)]
@@ -13,10 +14,18 @@ namespace TestRevit2
     {
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
-            UIDocument uidoc = commandData.Application.ActiveUIDocument;
-            IList<Reference> referenceCollection = uidoc.Selection.PickObjects(Autodesk.Revit.UI.Selection.ObjectType.Edge);
-            MessageBox.Show("Bạn đã chọn tổng cộng " + referenceCollection.Count.ToString() + " canh.");
+            Document doc = commandData.Application.ActiveUIDocument.Document;
+            FilteredElementCollector collector = new FilteredElementCollector(doc);
 
+            ElementCategoryFilter filter = new ElementCategoryFilter(BuiltInCategory.OST_Materials);
+            IList<Element> matList = collector.WherePasses(filter).WhereElementIsNotElementType().ToElements();
+
+            StringBuilder result = new StringBuilder();
+            foreach (Element ele in matList)
+            {
+                result.AppendLine(ele.Category.Name + "\t" + ele.Name + "\t" + ele.Id);
+            }
+            MessageBox.Show("Tất cả các materials trong project là:\r\n" + result.ToString());
             return Result.Succeeded;
         }
     }
