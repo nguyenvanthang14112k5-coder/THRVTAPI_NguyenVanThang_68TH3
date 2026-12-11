@@ -14,9 +14,9 @@ namespace TestRevit2
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
             UIDocument uidoc = commandData.Application.ActiveUIDocument;
-            ICollection<ElementId> selectedIds = uidoc.Selection.GetElementIds();
-            int totalcount = selectedIds.Count;
-            MessageBox.Show("Ban da chon " + totalcount.ToString() + " elements");
+            IList<Reference> referenceCollection = uidoc.Selection.PickObjects(Autodesk.Revit.UI.Selection.ObjectType.Edge);
+            MessageBox.Show("Bạn đã chọn tổng cộng " + referenceCollection.Count.ToString() + " cạnh.");
+
             return Result.Succeeded;
         }
     }
