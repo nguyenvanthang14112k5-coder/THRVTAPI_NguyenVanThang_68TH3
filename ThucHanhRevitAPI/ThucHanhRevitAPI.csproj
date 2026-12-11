@@ -23,6 +23,7 @@
     <Folder Include="Picture\11_11\" />
     <Folder Include="Picture\20-11\" />
     <Folder Include="Picture\BTVN-04-12\" />
+    <Folder Include="Picture\02-12\" />
   </ItemGroup>
 
 </Project>
