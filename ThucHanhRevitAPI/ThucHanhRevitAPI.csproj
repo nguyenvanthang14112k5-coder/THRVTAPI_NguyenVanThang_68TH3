@@ -18,4 +18,8 @@
     </Reference>
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Picture\04_12\" />
+  </ItemGroup>
+
 </Project>
