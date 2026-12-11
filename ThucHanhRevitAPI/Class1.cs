@@ -15,7 +15,7 @@ namespace TestRevit2
         {
             UIDocument uidoc = commandData.Application.ActiveUIDocument;
             IList<Reference> referenceCollection = uidoc.Selection.PickObjects(Autodesk.Revit.UI.Selection.ObjectType.Edge);
-            MessageBox.Show("Bạn đã chọn tổng cộng " + referenceCollection.Count.ToString() + " cạnh.");
+            MessageBox.Show("Bạn đã chọn tổng cộng " + referenceCollection.Count.ToString() + " canh.");
 
             return Result.Succeeded;
         }
