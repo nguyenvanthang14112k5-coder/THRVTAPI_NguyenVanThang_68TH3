@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <Folder Include="Picture\04_12\" />
+    <Folder Include="Picture\11_11\" />
   </ItemGroup>
 
 </Project>
